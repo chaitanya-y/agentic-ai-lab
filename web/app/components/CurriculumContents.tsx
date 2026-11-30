@@ -1,10 +1,13 @@
 import Link from "next/link";
 import { curriculum } from "../../lib/curriculum";
+import { getRoadmapPhases } from "../../lib/roadmapProjection";
+import { isPhaseAvailable } from "../../lib/siteStatus";
 
 export function CurriculumContents({ compact = false }: { compact?: boolean }) {
+  const phases = getRoadmapPhases(curriculum, isPhaseAvailable("retrieval-augmented-generation"));
   return (
     <div className={compact ? "curriculum-list compact" : "curriculum-list"}>
-      {curriculum.map((phase, index) => (
+      {phases.map((phase, index) => (
         <details className={`phase-panel accent-${phase.accent}`} key={phase.id} open={!compact && index === 0}>
           <summary>
             <span className="phase-number">{phase.number}</span>

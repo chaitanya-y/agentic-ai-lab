@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { curriculum } from "../lib/curriculum";
+import { getRoadmapPhases } from "../lib/roadmapProjection";
+import { isPhaseAvailable } from "../lib/siteStatus";
 import { RoadmapLink, WhyLabLink } from "./components/GuidedLinks";
 
 export default function Home() {
+  const phases = getRoadmapPhases(curriculum, isPhaseAvailable("retrieval-augmented-generation"));
   return (
     <main>
       <section className="home-hero home-hero-simple">
@@ -30,7 +33,7 @@ export default function Home() {
         </div>
 
         <div className="home-roadmap-list">
-          {curriculum.map((phase) => (
+          {phases.map((phase) => (
             <Link className="home-roadmap-row" href="/roadmap" key={phase.id}>
               <span>{phase.number}</span>
               <div>

@@ -5,7 +5,7 @@ import test from "node:test";
 test("Phase 1 lesson times match the published learning plan", () => {
   const curriculum = readFileSync(new URL("../lib/curriculum.ts", import.meta.url), "utf8");
   const phaseStart = curriculum.indexOf('id: "llm-fundamentals"');
-  const phaseEnd = curriculum.indexOf('id: "retrieval-augmented-generation"', phaseStart);
+  const phaseEnd = curriculum.indexOf('  phase2Curriculum,', phaseStart);
   const phase = curriculum.slice(phaseStart, phaseEnd);
 
   assert.notEqual(phaseStart, -1);

@@ -1,6 +1,7 @@
 import { curriculum } from "../../lib/curriculum";
 import { getLessonLab } from "../../lib/lessonLabs";
 import { isPhaseAvailable } from "../../lib/siteStatus";
+import { getRoadmapPhases } from "../../lib/roadmapProjection";
 import { RoadmapLessonList } from "../components/RoadmapLessonList";
 import { VisitMarker } from "../components/VisitMarker";
 
@@ -11,30 +12,31 @@ export const metadata = {
 };
 
 export default function RoadmapPage() {
+  const phases = getRoadmapPhases(curriculum, isPhaseAvailable("retrieval-augmented-generation"));
   return (
     <main className="inner-page">
       <VisitMarker page="roadmap" />
       <section className="page-hero roadmap-hero">
-        <p className="eyebrow">About 90 hours</p>
+        <p className="eyebrow">About 100 hours</p>
         <h1>Agentic AI engineering roadmap.</h1>
         <p>
-          A focused course of about 90 hours for software engineers preparing to build AI applications. Start with LLM
+          A focused course of about 100 hours for software engineers preparing to build AI applications. Start with LLM
           fundamentals, then move through retrieval, tools, agentic workflows, and evaluation before completing the
           Customer Service Agent capstone.
         </p>
         <div className="page-meta">
-          <span>{curriculum.length} phases</span>
-          <span>About 90 hours</span>
+          <span>{phases.length} phases</span>
+          <span>About 100 hours</span>
           <span>1 capstone project</span>
         </div>
       </section>
 
       <section className="roadmap-timeline">
-        {curriculum.map((phase, index) => (
+        {phases.map((phase, index) => (
           <article className={`timeline-item accent-${phase.accent}`} key={phase.id}>
             <div className="timeline-marker">
               <span>{phase.number}</span>
-              {index < curriculum.length - 1 ? <i aria-hidden="true" /> : null}
+              {index < phases.length - 1 ? <i aria-hidden="true" /> : null}
             </div>
             <div className="timeline-card">
               <div className="timeline-top">
@@ -48,7 +50,7 @@ export default function RoadmapPage() {
               <RoadmapLessonList
                 isPublished={isPhaseAvailable(phase.id)}
                 lessons={phase.lessons.map(({ slug, time, title }) => ({
-                  activityLabel: getLessonLab(slug)?.roadmapLabel,
+                  activityLabel: isPhaseAvailable(phase.id) ? getLessonLab(slug)?.roadmapLabel : undefined,
                   slug,
                   time,
                   title

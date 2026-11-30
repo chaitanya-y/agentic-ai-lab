@@ -1,4 +1,5 @@
 import { phase2CodeExamples } from "./phases/phase2CodeExamples";
+import { phase3CodeExamples } from "./phases/phase3CodeExamples";
 
 export type LessonCodeExample = {
   afterParagraph?: number;
@@ -12,6 +13,7 @@ export type LessonCodeExample = {
 
 const examples: Record<string, Record<string, LessonCodeExample[]>> = {
   ...phase2CodeExamples,
+  ...phase3CodeExamples,
   "using-llm-apis-and-langchain": {
     "provider-sdks": [
       {

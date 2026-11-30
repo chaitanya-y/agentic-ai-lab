@@ -624,10 +624,74 @@ function TrustBoundaryVisual() {
   );
 }
 
+function RagPipelineVisual() {
+  const rows = [
+    { label: "PREPARE THE COLLECTION", y: 140, items: ["Source documents", "Parse and chunk", "Searchable index"] },
+    { label: "ANSWER A QUESTION", y: 325, items: ["Question and scope", "Select evidence", "Answer and citations"] }
+  ];
+  return (
+    <VisualFrame
+      id="rag-pipeline"
+      title="Two RAG pipelines"
+      description="The indexing pipeline processes source documents into an index. The query pipeline uses that index to retrieve permitted evidence and generate an answer with citations."
+      caption="Indexing prepares the collection. Each user request retrieves evidence from the published index before generating an answer."
+    >
+      {rows.map((row) => (
+        <g key={row.label}>
+          <text className="lesson-visual-kicker" x="62" y={row.y - 34}>{row.label}</text>
+          {row.items.map((label, index) => (
+            <g key={label}>
+              <rect className={`lesson-visual-panel lesson-visual-panel-${index === 1 ? "blue" : "green"}`} x={60 + index * 300} y={row.y} width="240" height="76" rx="14" />
+              <text className="lesson-visual-label" textAnchor="middle" x={180 + index * 300} y={row.y + 44}>{label}</text>
+              {index < 2 ? <line className="lesson-visual-arrow" markerEnd="url(#rag-pipeline-arrow)" x1={310 + index * 300} x2={348 + index * 300} y1={row.y + 38} y2={row.y + 38} /> : null}
+            </g>
+          ))}
+        </g>
+      ))}
+      <path className="lesson-visual-arrow" d="M780 216 V265 H480 V313" fill="none" markerEnd="url(#rag-pipeline-arrow)" />
+      <text className="lesson-visual-small" x="60" y="464">Source versions and access rules stay attached to the evidence.</text>
+    </VisualFrame>
+  );
+}
+
+function IngestionPipelineVisual() {
+  const stages = [
+    ["Source change", "Store raw version"], ["Queue reference", "Bounded work"],
+    ["Process source", "Parse and chunk"], ["Create vectors", "Batch and retry"],
+    ["Write index", "Check version"], ["Publish version", "Available to search"]
+  ];
+  return (
+    <VisualFrame
+      id="rag-ingestion"
+      title="Recoverable ingestion pipeline"
+      description="Six stages move a source change into a published index. Each stage retains source identity and version so failures can be retried without restoring stale data."
+      caption="At scale, queues and worker pools separate stages. The lab demonstrates the version and replay rules locally, without a distributed cluster."
+    >
+      <text className="lesson-visual-kicker" x="60" y="68">FROM SOURCE CHANGE TO SEARCH</text>
+      {stages.map(([label, detail], index) => {
+        const x = 60 + (index % 3) * 300;
+        const y = index < 3 ? 115 : 300;
+        return <g key={label}>
+          <rect className="lesson-visual-panel lesson-visual-panel-green" x={x} y={y} width="240" height="105" rx="14" />
+          <text className="lesson-visual-label" textAnchor="middle" x={x + 120} y={y + 40}>{label}</text>
+          <text className="lesson-visual-small" textAnchor="middle" x={x + 120} y={y + 74}>{detail}</text>
+          {index % 3 < 2 ? <line className="lesson-visual-arrow" markerEnd="url(#rag-ingestion-arrow)" x1={x + 250} x2={x + 288} y1={y + 52} y2={y + 52} /> : null}
+        </g>;
+      })}
+      <path className="lesson-visual-arrow" d="M780 220 V260 H180 V288" fill="none" markerEnd="url(#rag-ingestion-arrow)" />
+      <text className="lesson-visual-note" textAnchor="middle" x="480" y="465">Keep source identity, version, and processing state across every stage.</text>
+    </VisualFrame>
+  );
+}
+
 export function LessonVisual({ lessonSlug, sectionId }: LessonVisualProps) {
   const visualKey = `${lessonSlug}:${sectionId}`;
 
   switch (visualKey) {
+    case "what-is-retrieval-augmented-generation:rag-pipelines":
+      return <RagPipelineVisual />;
+    case "ingestion-pipelines-and-index-management:large-scale-ingestion":
+      return <IngestionPipelineVisual />;
     case "what-is-a-large-language-model:text-is-tokens":
       return <TokenizationVisual />;
     case "transformer-architecture-and-attention:decoder-only-models":
