@@ -5,6 +5,46 @@ export type GlossaryTerm = {
 
 export const glossaryTerms: GlossaryTerm[] = [
   {
+    term: "corpus",
+    definition: "The collection of documents or passages that a retrieval system can search."
+  },
+  {
+    term: "cosine similarity",
+    definition: "A comparison of two nonzero vectors based on their direction. It is the dot product divided by the product of their lengths, not a probability that a retrieved passage is correct."
+  },
+  {
+    term: "BM25",
+    definition: "A keyword ranking method that combines query term frequency, term rarity, and document length. Repeating a term gives diminishing additional weight."
+  },
+  {
+    term: "HNSW",
+    definition: "Hierarchical Navigable Small World, a graph based index that searches nearby vectors without comparing the query with every stored vector. It trades memory and search effort for speed and recall."
+  },
+  {
+    term: "cross encoder",
+    definition: "A model that reads a query and candidate passage together to score their relationship. In retrieval it usually reranks a small candidate list after the initial search."
+  },
+  {
+    term: "backpressure",
+    definition: "Slowing or pausing upstream work when downstream processing cannot keep up, so queues and memory do not grow without bounds."
+  },
+  {
+    term: "tombstone",
+    definition: "A versioned record that a source was deleted. Keeping it prevents an older delayed update from recreating the deleted source."
+  },
+  {
+    term: "sharding",
+    definition: "Dividing a collection across separate partitions. A query may search one or several partitions and merge their results."
+  },
+  {
+    term: "replication",
+    definition: "Keeping additional copies of data or indexes for availability or read capacity. It increases storage and is different from dividing data into shards."
+  },
+  {
+    term: "manifest",
+    definition: "A record of source identities, versions, processing settings, and lifecycle states that lets an ingestion system track what should be searchable."
+  },
+  {
     term: "generative AI",
     definition: "A category of artificial intelligence that produces new content such as text, code, images, audio, or video from learned patterns and the input it receives."
   },

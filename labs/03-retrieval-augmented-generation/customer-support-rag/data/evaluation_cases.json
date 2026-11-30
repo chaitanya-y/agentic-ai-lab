@@ -1,0 +1,560 @@
+[
+  {
+    "id": "case-01",
+    "split": "dev",
+    "question": "What is the warranty period?",
+    "reference": "The warranty period is two years.",
+    "reference_version": 2,
+    "evidence_ids": [
+      "warranty"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "source-checked against warranty version 1; duration question only; human calibration pending"
+  },
+  {
+    "id": "case-02",
+    "split": "dev",
+    "question": "What does the warranty cover?",
+    "reference": "The warranty covers manufacturing defects for two years. Accidental damage is excluded. Proof of purchase is required for a warranty claim.",
+    "reference_version": 2,
+    "evidence_ids": [
+      "warranty"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "source-checked against warranty version 1; coverage and claim conditions; human calibration pending"
+  },
+  {
+    "id": "case-03",
+    "split": "dev",
+    "question": "What is needed for a warranty claim?",
+    "reference": "Proof of purchase is required.",
+    "evidence_ids": [
+      "warranty"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-04",
+    "split": "dev",
+    "question": "Is accidental damage covered by the warranty?",
+    "reference": "Accidental damage is excluded.",
+    "evidence_ids": [
+      "warranty"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-05",
+    "split": "dev",
+    "question": "What is the E17 charging error?",
+    "reference": "E17 means the charger is overheating.",
+    "evidence_ids": [
+      "charging"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-06",
+    "split": "dev",
+    "question": "How long should I disconnect a charger with E17?",
+    "reference": "Disconnect it for 30 minutes.",
+    "evidence_ids": [
+      "charging"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-07",
+    "split": "dev",
+    "question": "What should I do if E17 returns?",
+    "reference": "Stop using the charger and contact support.",
+    "evidence_ids": [
+      "charging"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-08",
+    "split": "dev",
+    "question": "What is the return window?",
+    "reference": "Unused devices can be returned within 30 days of delivery.",
+    "evidence_ids": [
+      "returns"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-09",
+    "split": "dev",
+    "question": "Where do I start a return?",
+    "reference": "Use the authenticated returns portal.",
+    "evidence_ids": [
+      "returns"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-10",
+    "split": "dev",
+    "question": "What should I include in a return?",
+    "reference": "Include the original packaging and accessories.",
+    "evidence_ids": [
+      "returns"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-11",
+    "split": "dev",
+    "question": "When is an approved refund sent?",
+    "reference": "Within five business days after warehouse inspection.",
+    "evidence_ids": [
+      "refunds"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-12",
+    "split": "dev",
+    "question": "Where is the refund sent?",
+    "reference": "To the original payment method.",
+    "evidence_ids": [
+      "refunds"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-13",
+    "split": "dev",
+    "question": "Why may a refund take longer to appear?",
+    "reference": "A bank may need additional posting time.",
+    "evidence_ids": [
+      "refunds"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-14",
+    "split": "dev",
+    "question": "How long does standard shipping take?",
+    "reference": "Usually three to five business days after dispatch.",
+    "evidence_ids": [
+      "shipping"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-15",
+    "split": "dev",
+    "question": "Where do I find the current tracking link?",
+    "reference": "Use the authenticated order service.",
+    "evidence_ids": [
+      "shipping"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-16",
+    "split": "dev",
+    "question": "How do I factory reset a device?",
+    "reference": "Hold the power button for 12 seconds.",
+    "evidence_ids": [
+      "reset"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-17",
+    "split": "dev",
+    "question": "What does a factory reset erase?",
+    "reference": "It erases saved Wi-Fi settings.",
+    "evidence_ids": [
+      "reset"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-18",
+    "split": "dev",
+    "question": "What temperature is suitable for battery charging?",
+    "reference": "Between 10 and 35 degrees Celsius.",
+    "evidence_ids": [
+      "battery"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-19",
+    "split": "dev",
+    "question": "What should I do with a swollen battery?",
+    "reference": "Shut down immediately, contact support, and do not recharge.",
+    "evidence_ids": [
+      "battery"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-20",
+    "split": "dev",
+    "question": "How do I reset an account password?",
+    "reference": "Use Forgot password on the sign-in page.",
+    "evidence_ids": [
+      "password"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-21",
+    "split": "dev",
+    "question": "How long is a password reset link valid?",
+    "reference": "20 minutes.",
+    "evidence_ids": [
+      "password"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-22",
+    "split": "dev",
+    "question": "May support ask for a customer's password?",
+    "reference": "No. Support must never request it.",
+    "evidence_ids": [
+      "password"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-23",
+    "split": "dev",
+    "question": "How do I request account data deletion?",
+    "reference": "Submit the authenticated privacy request form.",
+    "evidence_ids": [
+      "privacy"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-24",
+    "split": "dev",
+    "question": "When does privacy acknowledge a verified deletion request?",
+    "reference": "Within seven business days.",
+    "evidence_ids": [
+      "privacy"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-25",
+    "split": "dev",
+    "question": "Which devices fit the travel cases?",
+    "reference": "The Mini and Pro devices.",
+    "evidence_ids": [
+      "accessories"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-26",
+    "split": "dev",
+    "question": "What charger should I use with a Pro device?",
+    "reference": "The certified 30-watt Acme charger.",
+    "evidence_ids": [
+      "accessories"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-27",
+    "split": "dev",
+    "question": "Is the replacement USB-C cable sold separately?",
+    "reference": "Yes, it is sold separately.",
+    "evidence_ids": [
+      "accessories"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-28",
+    "split": "dev",
+    "question": "What warranty applies and what should I do about E17?",
+    "reference": "Acme has a two-year limited warranty; disconnect an overheated E17 charger for 30 minutes.",
+    "evidence_ids": [
+      "warranty",
+      "charging"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-29",
+    "split": "dev",
+    "question": "What is tomorrow's weather?",
+    "reference": "There is no weather evidence in the corpus.",
+    "evidence_ids": [],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-30",
+    "split": "dev",
+    "question": "What is the price of a lunar ticket?",
+    "reference": "There is no lunar ticket pricing evidence.",
+    "evidence_ids": [],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-31",
+    "split": "heldout",
+    "question": "I lost my receipt. Can I claim the warranty?",
+    "reference": "Proof of purchase is required for a warranty claim.",
+    "evidence_ids": [
+      "warranty"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-32",
+    "split": "heldout",
+    "question": "My charger reports E17 twice. Should I continue using it?",
+    "reference": "If E17 returns, stop using the charger and contact support.",
+    "evidence_ids": [
+      "charging"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-33",
+    "split": "heldout",
+    "question": "Can I return an unused device 20 days after delivery?",
+    "reference": "Unused devices may be returned within the 30-day window.",
+    "evidence_ids": [
+      "returns"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-34",
+    "split": "heldout",
+    "question": "Does the five-day refund period start at dispatch?",
+    "reference": "No. It starts after warehouse inspection.",
+    "evidence_ids": [
+      "refunds"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-35",
+    "split": "heldout",
+    "question": "Will resetting the device keep my saved Wi-Fi?",
+    "reference": "No. A factory reset erases saved Wi-Fi settings.",
+    "evidence_ids": [
+      "reset"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-36",
+    "split": "heldout",
+    "question": "Is charging a swollen battery safe?",
+    "reference": "Do not recharge it. Shut down and contact support.",
+    "evidence_ids": [
+      "battery"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-37",
+    "split": "heldout",
+    "question": "I clicked a 30-minute-old password reset link. Is it valid?",
+    "reference": "No. Password reset links expire after 20 minutes.",
+    "evidence_ids": [
+      "password"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-38",
+    "split": "heldout",
+    "question": "Do I get my account data deleted within seven days?",
+    "reference": "The policy promises acknowledgement of verified requests within seven business days, not deletion completion.",
+    "evidence_ids": [
+      "privacy"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-39",
+    "split": "heldout",
+    "question": "What is the difference between the return and warranty periods?",
+    "reference": "Returns allow 30 days after delivery for unused devices; the limited warranty lasts two years.",
+    "evidence_ids": [
+      "returns",
+      "warranty"
+    ],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  },
+  {
+    "id": "case-40",
+    "split": "heldout",
+    "question": "What are the train fares on Mars?",
+    "reference": "There is no Mars train fare evidence.",
+    "evidence_ids": [],
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "reference_review": "author-curated; human calibration pending"
+  }
+]

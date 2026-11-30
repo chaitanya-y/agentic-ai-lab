@@ -1,5 +1,5 @@
-const publishedPhaseIds = new Set(["llm-fundamentals", "prompts-context-structured-output"]);
-const previewPhaseIds = new Set<string>();
+const publishedPhaseIds = new Set(["llm-fundamentals", "prompts-context-structured-output", "retrieval-augmented-generation"]);
+const previewPhaseIds = new Set(["retrieval-augmented-generation"]);
 
 // Agent examples and other detailed content remain unavailable until their release.
 export const learningContentPublished = false;

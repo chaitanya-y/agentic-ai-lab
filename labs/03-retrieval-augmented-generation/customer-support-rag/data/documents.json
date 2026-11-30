@@ -1,0 +1,158 @@
+[
+  {
+    "id": "warranty",
+    "title": "Warranty",
+    "text": "Acme devices have a two-year limited warranty covering manufacturing defects. Proof of purchase is required for a warranty claim. Accidental damage is excluded.",
+    "source": "synthetic://acme/warranty",
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "version": 1,
+    "authority": "approved-policy",
+    "status": "active"
+  },
+  {
+    "id": "charging",
+    "title": "Charging error E17",
+    "text": "E17 charging error means the charger is overheating. Disconnect the charger for 30 minutes and reconnect it in a ventilated area. If E17 returns, stop using the charger and contact support.",
+    "source": "synthetic://acme/charging",
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "version": 1,
+    "authority": "approved-policy",
+    "status": "active"
+  },
+  {
+    "id": "returns",
+    "title": "Returns",
+    "text": "Unused Acme devices may be returned within 30 days of delivery. Start a return through the authenticated returns portal. Include the original packaging and accessories.",
+    "source": "synthetic://acme/returns",
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "version": 1,
+    "authority": "approved-policy",
+    "status": "active"
+  },
+  {
+    "id": "refunds",
+    "title": "Refund timing",
+    "text": "Approved refunds are sent to the original payment method within five business days after warehouse inspection. A bank may take additional time to post the refund.",
+    "source": "synthetic://acme/refunds",
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "version": 1,
+    "authority": "approved-policy",
+    "status": "active"
+  },
+  {
+    "id": "shipping",
+    "title": "Shipping",
+    "text": "Standard shipping usually takes three to five business days after dispatch. Shipping estimates are not live order status. Retrieve the current tracking link from the authenticated order service.",
+    "source": "synthetic://acme/shipping",
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "version": 1,
+    "authority": "approved-policy",
+    "status": "active"
+  },
+  {
+    "id": "reset",
+    "title": "Factory reset",
+    "text": "To factory reset an Acme device, hold the power button for 12 seconds. A factory reset erases saved Wi-Fi settings. Pair the device again afterward.",
+    "source": "synthetic://acme/reset",
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "version": 1,
+    "authority": "approved-policy",
+    "status": "active"
+  },
+  {
+    "id": "battery",
+    "title": "Battery care",
+    "text": "Charge the Acme battery between 10 and 35 degrees Celsius. Avoid leaving the device in direct sunlight. A swollen battery requires immediate shutdown and support contact; do not recharge it.",
+    "source": "synthetic://acme/battery",
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "version": 1,
+    "authority": "approved-policy",
+    "status": "active"
+  },
+  {
+    "id": "password",
+    "title": "Account password",
+    "text": "Reset an account password using the Forgot password link on the sign-in page. The reset link expires after 20 minutes. Support must never request the customer's password.",
+    "source": "synthetic://acme/password",
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "version": 1,
+    "authority": "approved-policy",
+    "status": "active"
+  },
+  {
+    "id": "privacy",
+    "title": "Data deletion",
+    "text": "To request account data deletion, submit the authenticated privacy request form. The privacy team acknowledges a verified request within seven business days. This policy does not confirm a specific request's status.",
+    "source": "synthetic://acme/privacy",
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "version": 1,
+    "authority": "approved-policy",
+    "status": "active"
+  },
+  {
+    "id": "accessories",
+    "title": "Accessories",
+    "text": "Acme travel cases fit the Mini and Pro devices. The replacement USB-C cable is sold separately. Use the certified 30-watt Acme charger with the Pro device.",
+    "source": "synthetic://acme/accessories",
+    "tenant": "acme",
+    "roles": [
+      "support"
+    ],
+    "version": 1,
+    "authority": "approved-policy",
+    "status": "active"
+  },
+  {
+    "id": "exception-credit",
+    "title": "Exception credits",
+    "text": "Acme managers may approve a one-time goodwill credit up to 50 dollars. Approval must be recorded in the restricted case system. Support staff cannot authorize this exception.",
+    "source": "synthetic://acme/exception-credit",
+    "tenant": "acme",
+    "roles": [
+      "manager"
+    ],
+    "version": 1,
+    "authority": "approved-policy",
+    "status": "active"
+  },
+  {
+    "id": "beta-warranty",
+    "title": "Beta warranty",
+    "text": "Beta devices have a 90-day warranty. Beta warranty claims require a Beta receipt. These terms do not apply to Acme customers.",
+    "source": "synthetic://beta/beta-warranty",
+    "tenant": "beta",
+    "roles": [
+      "support"
+    ],
+    "version": 1,
+    "authority": "approved-policy",
+    "status": "active"
+  }
+]

@@ -1,0 +1,19 @@
+name: support-rag-lab
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: support_rag_lab
+      POSTGRES_USER: support_rag
+      POSTGRES_PASSWORD: local-lab-only
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - support-rag-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U support_rag -d support_rag_lab"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+volumes:
+  support-rag-data:

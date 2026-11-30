@@ -25,6 +25,28 @@ const lessonLabs: Record<string, LessonLab> = {
   },
   ...Object.fromEntries(
     [
+      "what-is-retrieval-augmented-generation",
+      "document-ingestion-and-chunking",
+      "embeddings-and-vector-databases",
+      "answer-generation-and-citations",
+      "rag-evaluation-and-grounded-answers",
+      "hybrid-search-and-reranking",
+      "ingestion-pipelines-and-index-management",
+      "enterprise-rag-and-access-control",
+      "large-scale-retrieval-architecture"
+    ].map((slug) => [
+      slug,
+      {
+        title: "Customer Support Knowledge Assistant",
+        description: "Practise one retrieval concept at a time, then use the same small application to inspect evidence, answers, evaluation, and source updates.",
+        path: "labs/03-retrieval-augmented-generation/customer-support-rag",
+        roadmapLabel: "Coding exercise",
+        url: "https://github.com/chaitanya-y/agentic-ai-lab/tree/main/labs/03-retrieval-augmented-generation/customer-support-rag"
+      } satisfies LessonLab
+    ])
+  ),
+  ...Object.fromEntries(
+    [
       "prompt-engineering",
       "context-engineering",
       "prompt-injection-and-trust-boundaries",
@@ -39,7 +61,7 @@ const lessonLabs: Record<string, LessonLab> = {
         path: "labs/02-prompt-context-engineering/customer-support-assistant",
         roadmapLabel:
           slug === "customer-support-response-assistant" ? "Hands on project" : "Coding exercise",
-        url: "https://github.com/chaitanya-y/agentic-ai-lab/tree/dev/labs/02-prompt-context-engineering/customer-support-assistant"
+        url: "https://github.com/chaitanya-y/agentic-ai-lab/tree/main/labs/02-prompt-context-engineering/customer-support-assistant"
       } satisfies LessonLab
     ])
   )

@@ -12,9 +12,10 @@ The goal is to help engineers prepare for agentic AI engineering roles in about 
 
 ## What is included
 
-- A roadmap of about 90 hours across seven phases
+- A roadmap of about 100 hours across seven phases
 - Lessons and runnable examples for LLM Fundamentals
 - Lessons and hands on exercises for Prompt Engineering and Context Engineering
+- Nine RAG lessons with coding exercises covering retrieval, citations, evaluation, ingestion, access control, and scaling
 
 The remaining lessons and the capstone project will be released in phases.
 

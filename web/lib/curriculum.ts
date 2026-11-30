@@ -1,4 +1,5 @@
 import { phase2Curriculum } from "./phases/phase2";
+import { phase3Curriculum } from "./phases/phase3";
 
 export type LessonFormat = "Concept" | "Capstone";
 
@@ -1206,85 +1207,7 @@ export const curriculum: CurriculumPhase[] = [
     ]
   },
   phase2Curriculum,
-  {
-    id: "retrieval-augmented-generation",
-    number: "03",
-    title: "Retrieval-Augmented Generation (RAG)",
-    shortTitle: "RAG",
-    time: "13 hours",
-    hours: 13,
-    summary: "Retrieve relevant, current information before an LLM writes an answer.",
-    prerequisite: "LLM Fundamentals and practical familiarity with files, APIs, and data structures.",
-    outcome: "You can design, inspect, and evaluate a RAG feature that uses the right evidence for a response.",
-    accent: "coral",
-    lessons: [
-      lesson(
-        "what-is-retrieval-augmented-generation",
-        "What Is Retrieval-Augmented Generation?",
-        "1 hour",
-        "Understand the RAG pattern, its two stages, and when it is the right source of information for an AI feature.",
-        [
-          "Retrieval-augmented generation, usually called RAG, is an application pattern that retrieves relevant information at request time and supplies it to a model before the model generates a response. It is useful when an answer should be based on documents that are too recent, too specific, or too changeable to rely on the model’s training knowledge alone.",
-          "RAG has two separate stages. At indexing time, the application prepares documents, creates searchable records, and stores metadata such as source, audience, and effective date. At query time, it interprets a question, searches the eligible records, chooses the best evidence, and places that evidence into the model’s context with source references.",
-          "RAG is not the answer to every data problem. Use a database or tool for exact, transactional facts such as an order status. Use deterministic code for policy calculations and permissions. Use a static prompt only for information that is small and stable. RAG is most useful for explanatory knowledge that lives in changing documents."
-        ],
-        "The capstone will use RAG to answer questions about a fictional refund policy. It will use a read-only order tool, rather than RAG, when it needs the exact items and delivery date for a particular order.",
-        ["RAG", "indexing", "query-time retrieval", "grounded answers"]
-      ),
-      lesson(
-        "document-ingestion-and-chunking",
-        "Document Ingestion and Chunking",
-        "3 hours",
-        "Prepare source documents as searchable records that retain the structure and metadata needed for safe retrieval.",
-        [
-          "Document ingestion turns source files into a consistent internal representation. The system extracts text, preserves meaningful headings and source locations, normalizes formats, and records metadata. Metadata is not an optional decoration: it can identify a document version, the intended audience, an effective date, a product area, or a source URL.",
-          "Chunking divides a document into smaller units that can be retrieved independently. A useful chunk carries enough surrounding context to be understood on its own, often including the section heading and a small amount of adjacent text. Fixed-size chunks are easy to create, but structure-aware chunks often preserve policy conditions and exceptions more effectively.",
-          "There is no universal chunk size. A chunk that is too small may lose the rule’s qualifiers; a chunk that is too large may contain several unrelated ideas and retrieve poorly. Engineers inspect actual chunks, test them against real questions, and retain stable identifiers so an answer can cite the original source."
-        ],
-        "The Customer Service Agent will ingest three fictional policy documents: a current return policy, a superseded policy, and an internal escalation guide. Each searchable chunk will keep its document version, audience, heading, and source location.",
-        ["document ingestion", "chunking", "metadata", "document versions"]
-      ),
-      lesson(
-        "embeddings-and-vector-databases",
-        "Embeddings and Vector Databases",
-        "3 hours",
-        "Learn how semantic search represents meaning and why similarity is only one part of evidence selection.",
-        [
-          "An embedding is a numerical representation of text produced by an embedding model. Texts with related meaning tend to be positioned near one another in the embedding space, which allows a system to retrieve a policy section even when the customer uses different wording. A question about a broken delivery may therefore retrieve a section titled “damaged items.”",
-          "A vector database or vector index stores embeddings alongside the original content and metadata. At query time, the system embeds the question and finds nearby records using a similarity measure. The returned similarity score is a search signal, not a truth score. It does not prove that a record is current, permitted for the user, or sufficient to support the final answer.",
-          "Embedding quality depends on the source text, chunk boundaries, model choice, and query wording. Engineers use metadata filters and evaluation cases to compensate for those limits. They inspect results directly rather than assuming a vector search result is suitable evidence just because it is ranked first."
-        ],
-        "A customer asking “my parcel was damaged when it arrived” will be matched to the fictional retailer’s “Damaged items” policy section even though the customer did not use the document’s exact language. The system will still verify that the section is current and customer-safe before using it.",
-        ["embeddings", "vector search", "similarity", "vector databases"]
-      ),
-      lesson(
-        "hybrid-search-and-reranking",
-        "Hybrid Search and Reranking",
-        "3 hours",
-        "Improve retrieval by combining exact-term search, semantic search, filtering, and a second-stage ranking step.",
-        [
-          "Semantic retrieval helps with different wording, while keyword retrieval is strong for exact product names, policy codes, dates, and uncommon terms. Hybrid search combines candidates from both methods so the system can benefit from each. A common approach merges the ranked lists before the application selects a small candidate set for the next stage.",
-          "Metadata filtering should happen before the final evidence is chosen. It limits the search to records the user is allowed to see and records that are valid for the request. This is especially important for policy systems where an expired or internal document may use very similar language to the current public policy.",
-          "Reranking applies a more precise relevance model to a small number of retrieved candidates. It can improve the order of results, but it adds latency and cost. Add it because an evaluation set shows a need, not because it is expected in every RAG architecture."
-        ],
-        "For a return question, the capstone will first restrict retrieval to current customer-facing documents. It will then combine semantic and keyword candidates, and use reranking only if evaluation cases show that the first results often miss the relevant policy condition.",
-        ["hybrid search", "metadata filters", "reranking", "reciprocal rank fusion"]
-      ),
-      lesson(
-        "rag-evaluation-and-grounded-answers",
-        "RAG Evaluation and Grounded Answers",
-        "3 hours",
-        "Evaluate retrieval separately from generation and define how the application behaves when the evidence is missing or unsuitable.",
-        [
-          "A RAG answer can fail because the search missed the right source, selected an ineligible source, assembled poor context, or generated a claim that the retrieved text did not support. Evaluating only the final wording hides these distinct causes. Retrieval evaluation asks whether the expected evidence was found and ranked highly enough; answer evaluation asks whether the response uses that evidence correctly.",
-          "A useful evaluation case includes a realistic question, the search scope, expected evidence, and forbidden evidence. The forbidden set is important when a document is outdated, internal-only, or unrelated but lexically similar. Measures such as recall at a chosen number of results and rank quality help diagnose whether the search layer is doing its job.",
-          "A grounded answer cites the evidence it relied on and avoids making a policy claim when no adequate evidence is available. The appropriate response to missing information may be a clarification question, an explanation of the limitation, or escalation to a person. It should not be a polished guess."
-        ],
-        "The capstone evaluation set will include a question whose answer is present only in the current policy, a similar rule in a superseded policy that must be excluded, and an internal escalation note that must never reach a customer response.",
-        ["RAG evaluation", "recall", "forbidden evidence", "citations"]
-      )
-    ]
-  },
+  phase3Curriculum,
   {
     id: "tool-calling-and-mcp",
     number: "04",
